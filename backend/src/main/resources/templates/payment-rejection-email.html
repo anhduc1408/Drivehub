@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Từ chối minh chứng thanh toán học phí - DriveHub</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e3e6ea;
+    }
+    .header {
+      background: linear-gradient(135deg, #e53e3e, #f56565);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    .content {
+      padding: 25px 30px;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .rejection-box {
+      background: #fff5f5;
+      border-left: 5px solid #e53e3e;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 20px 0;
+      color: #c53030;
+    }
+    .footer {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+    }
+    .logo {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 10px;
+      font-size: 40px;
+      line-height: 50px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">⚠️</div>
+    <h2>Từ chối minh chứng thanh toán</h2>
+  </div>
+
+  <div class="content">
+    <p>Kính gửi anh/chị <strong th:text="${learnerName}">Học viên</strong>,</p>
+
+    <p>Hệ thống DriveHub đã kiểm tra minh chứng thanh toán offline mà anh/chị đã gửi cho đợt đóng học phí: <strong th:text="${feePlanName}">Tên đợt nộp</strong>.</p>
+
+    <p>Rất tiếc, yêu cầu thanh toán này <strong>không được phê duyệt</strong> vì lý do sau:</p>
+
+    <div class="rejection-box">
+      <strong>Lý do từ chối:</strong>
+      <p style="margin: 8px 0 0 0;" th:text="${reason}">Lý do từ chối chi tiết ở đây...</p>
+    </div>
+
+    <p>Vui lòng kiểm tra lại thông tin chuyển khoản/biên lai và tải lại minh chứng thanh toán hợp lệ trên hệ thống DriveHub hoặc liên hệ trực tiếp với quầy thu ngân của trung tâm để được hỗ trợ.</p>
+
+    <p>Trân trọng,<br/><strong>Đội ngũ tài chính DriveHub</strong></p>
+  </div>
+
+  <div class="footer">
+    Đây là email tự động, vui lòng không phản hồi lại.<br/>
+    &copy; 2026 DriveHub. Mọi quyền được bảo lưu.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản DriveHub của bạn</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #0056b3;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px;
+            text-align: left;
+            line-height: 1.6;
+        }
+        .content h2 {
+            color: #0056b3;
+            font-size: 20px;
+        }
+        .credentials {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .credentials strong {
+            display: inline-block;
+            width: 80px;
+            color: #495057;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: #f4f4f4;
+            color: #777777;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            border-top: 1px solid #e2e2e2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            DriveHub
+        </div>
+        <div class="content">
+            <h2>Chào <span th:text="${fullName}"></span>,</h2>
+            <p>Cảm ơn bạn đã đăng ký khóa học tại <strong>DriveHub</strong>!</p>
+            <p>Hệ thống đã tự động tạo một tài khoản cho bạn để bạn có thể truy cập vào lộ trình học tập, tài liệu và theo dõi tiến độ của mình.</p>
+            
+            <div class="credentials">
+                <p><strong>Email:</strong> <span th:text="${email}"></span></p>
+                <p><strong>Mật khẩu:</strong> <span th:text="${password}"></span></p>
+            </div>
+            
+            <p>Vui lòng đăng nhập vào hệ thống và đổi mật khẩu trong lần đăng nhập đầu tiên để bảo vệ tài khoản của bạn.</p>
+            
+            <a th:href="${loginUrl}" class="button">Đăng nhập ngay</a>
+            
+            <p>Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với bộ phận hỗ trợ của chúng tôi.</p>
+            <p>Trân trọng,<br><strong>Đội ngũ DriveHub</strong></p>
+        </div>
+        <div class="footer">
+            &copy; 2026 DriveHub. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
